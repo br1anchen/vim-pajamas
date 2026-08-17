@@ -8,8 +8,9 @@ vim.g.loaded_netrwPlugin = 1
 
 vim.g.lazyvim_prettier_needs_config = false
 
--- Use tsgo as TypeScript LSP (instead of default vtsls)
-vim.g.lazyvim_ts_lsp = "tsgo"
+-- vtsls is the baseline TypeScript LSP; `lua/plugins/lsp.lua` hands buffers off
+-- to the native `tsc` server instead in repos that pin TypeScript 7 or newer.
+vim.g.lazyvim_ts_lsp = "vtsls"
 
 -- Use LazyVim's default Python LSP stack.
 vim.g.lazyvim_python_lsp = "pyright"
