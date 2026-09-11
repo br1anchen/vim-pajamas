@@ -18,3 +18,11 @@ vim.g.lazyvim_python_ruff = "ruff"
 
 -- Enable auto-format on save
 vim.g.autoformat = true
+
+-- Providers. The node/python hosts come from nix (see
+-- `home-manager/lazyvim.nix`) rather than PATH, so mise still owns `node` and
+-- `python3` for projects. Perl and ruby have no plugins here.
+vim.g.node_host_prog = vim.env.NVIM_NODE_HOST_PROG
+vim.g.python3_host_prog = vim.env.NVIM_PYTHON3_HOST_PROG
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_ruby_provider = 0
