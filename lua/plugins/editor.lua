@@ -44,6 +44,16 @@ return {
 
   {
     "mrjones2014/smart-splits.nvim",
+    opts = {
+      -- In Rex, hand focus to the neighbouring pane (pairs with config/rex/init.lua)
+      at_edge = function(ctx)
+        if vim.env.REX_BLOCK then
+          vim.system({ "rex", "focus", ctx.direction })
+        else
+          ctx.wrap()
+        end
+      end,
+    },
     keys = {
       {
         "<A-<>",
