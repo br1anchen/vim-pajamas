@@ -26,6 +26,11 @@ return {
       --     return vim.fs.find({ "selene.toml" }, { path = ctx.filename, upward = true })[1]
       --   end,
       -- },
+      ["markdownlint-cli2"] = {
+        condition = function(ctx)
+          return not ctx.filename:find("/tb%-vim%-edit%-")
+        end,
+      },
       luacheck = {
         -- `args` is another LazyVim extension that allows you to
         -- dynamically set linter arguments based on the context.
